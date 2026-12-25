@@ -1,35 +1,36 @@
-# def divide(a, b):
+# def divide(a,b):
 #     try:
-#         print("Program is starting")
+#         print("Başlıyor")
 #         result = a / b
-#         print("The result is", result)
+#         print("Result", result)
 #     except ZeroDivisionError:
-#         print("You can not make zero division!")
-#     print("Program is finished")
+#         print("Division by zero")
+#     print("Program finished")
 #
-# divide(10, 4)
-# divide(5, 0)
+# divide(10,4)
+# divide(10,0)
 
 # def readposint():
 #     while True:
-#         text = input("Enter a positive integer :")
+#         text = input("Enter a positive integer: ")
 #         try:
 #             n = int(text)
 #             if n > 0:
 #                 return n
 #             else:
-#                 print(n, "is not a positive integer")
+#                 print("This number is not positive")
 #         except ValueError:
-#             print(text, "is not an integer, try again!")
+#             print(text, "is not an integer")
+#
 #
 # number = readposint()
-#
-# print("The number you entered:", number)
+# print("Your number is ", number)
 
 # def calculate(text):
 #     parts = text.split()
+#     print(parts)
 #     if len(parts) != 3:
-#         return "Wrong statement"
+#         return "Wrong expression"
 #     op = parts[1]
 #     try:
 #         a = float(parts[0])
@@ -43,15 +44,15 @@
 #         elif op == "/":
 #             result = a / b
 #         else:
-#             return "Unknown operator"
+#             return "Wrong oparator"
 #     except ValueError:
-#         return "Not a number"
+#         return "Its not a number"
 #     except ZeroDivisionError:
-#         return "You can not divide by zero"
+#         return "You can't divide by zero"
 #     return result
 #
 # while True:
-#     text = input("Operation (To quit press q)")
+#     text = input("Operation (to quit press q): ")
 #     if text == "q":
 #         break
 #     print(calculate(text))
@@ -67,27 +68,36 @@
 #     else:
 #         print("Result", result)
 #     finally:
-#         print("The process is done")
+#         print("Closing")
 #
-# nums = [4,0,5]
+# nums = [4, 0, 5]
 # process(nums, 0)
 # process(nums, 1)
 # process(nums, 7)
 
-# prices = {"elma": 10, "muz": 15, "armut": 20}
-# cart = {"elma": "3", "muz": "iki", "kiraz": "2", "armut": "1"}
-#
-# def totalCost(prices, cart):
-#     total = 0
-#     for item in cart:
-#         try:
-#             quantity = int(cart[item])
-#             total = total + prices[item] * quantity
-#         except ValueError:
-#             print("Invalid cart item")
-#         except KeyError:
-#             print("The key is not found")
-#     return total
-#
-# print("Total cost is", totalCost(prices, cart))
+prices = {"elma": 10, "muz": 15, "armut": 20}
+cart = {"elma": "3", "muz": "iki", "kiraz": "2", "armut": "1"}
+
+def totalCost(prices, cart):
+    total = 0
+    for item in cart:
+        try:
+            quantity = int(cart[item])
+            total += quantity * prices[item]
+        except ValueError:
+            print("It's invalid for item", item)
+        except KeyError:
+            print("There is no any", item)
+    return total
+
+print("Total cost is", totalCost(prices, cart))
+
+
+
+
+
+
+
+
+
 
