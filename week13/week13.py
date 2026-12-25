@@ -139,4 +139,4 @@
 # number = readposint()
 # print("Girdiğiniz sayı:", number)
 
-[1, 2][5]
+
